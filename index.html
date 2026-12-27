@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <title>Leopard gecko adventure</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
     <style>
@@ -1509,6 +1511,35 @@
     overlay.style.display = 'none';
   }
 
+  function renderMorphStatsHTML(m) {
+    const pct = (val, max) => Math.max(12, Math.min(100, Math.round((val / max) * 100)));
+    const fmt = (val) => `${Math.round(val * 100)}%`;
+    const rows = [
+      { label: '速度', val: fmt(m.speedMult), w: pct(m.speedMult, 1.22), color: '#e08a4b' },
+      { label: '跳躍', val: fmt(m.jumpMult), w: pct(m.jumpMult, 1.18), color: '#7ea89a' },
+      { label: '攀爬', val: fmt(m.climbMult), w: pct(m.climbMult, 1.35), color: '#8f9e6d' },
+      { label: '體力', val: fmt(m.staminaMult), w: pct(m.staminaMult, 1.50), color: '#c49b56' },
+      { label: '隱蔽', val: m.stealthMult >= 1 ? `+${Math.round((m.stealthMult - 1) * 100)}%` : `${Math.round((m.stealthMult - 1) * 100)}%`, w: pct(m.stealthMult, 1.70), color: '#6b7fa3' },
+    ];
+    return `
+      <div class="flex items-center justify-between text-xs mb-1.5">
+        <span class="font-bold">目前選擇：${m.name}</span>
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${m.tag}</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+        ${rows.map(r => `
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="w-8 font-semibold text-[var(--muted-foreground)] shrink-0">${r.label}</span>
+            <div class="flex-1 h-2 rounded-full overflow-hidden" style="background: rgba(120,115,105,0.18);">
+              <div style="width:${r.w}%; height:100%; background:${r.color}; border-radius:9999px; transition: width 0.2s ease;"></div>
+            </div>
+            <span class="w-10 text-right font-mono font-bold tabular-nums shrink-0">${r.val}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function renderMorphPickerHTML() {
     return `
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1516,12 +1547,14 @@
           <button type="button" data-morph="${i}" class="morph-card text-center ${i === selectedMorphIdx ? 'selected' : ''}">
             <canvas class="morph-preview mx-auto block" data-midx="${i}" width="110" height="52"></canvas>
             <div class="text-xs font-bold leading-tight mt-0.5">${m.name}</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] leading-tight">${m.trait}</div>
             <div class="flex flex-wrap items-center justify-center gap-1 mt-1">
               ${m.statBadges.map(b => `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${b}</span>`).join('')}
             </div>
           </button>
         `).join('')}
+      </div>
+      <div id="morphStatsPanel" class="mt-2.5 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+        ${renderMorphStatsHTML(getMorph())}
       </div>
     `;
   }
@@ -1530,6 +1563,7 @@
     overlayCard.querySelectorAll('.morph-preview').forEach(cv => {
       drawMorphPreview(cv, MORPHS[Number(cv.dataset.midx)]);
     });
+    const statsPanel = overlayCard.querySelector('#morphStatsPanel');
     overlayCard.querySelectorAll('[data-morph]').forEach(btn => {
       btn.onclick = () => {
         sfx.unlock();
@@ -1537,6 +1571,7 @@
         gecko.stamina = MAX_STAMINA * getMorph().staminaMult;
         overlayCard.querySelectorAll('[data-morph]').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
+        if (statsPanel) statsPanel.innerHTML = renderMorphStatsHTML(getMorph());
         sfx.worm();
         if (onChange) onChange();
       };
