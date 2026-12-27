@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>豹紋守宮大越獄：莫內印象派 · 30 公分生死線</title>
+  <title>Leopard gecko adventure</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
     <style>
     :root {
@@ -36,7 +36,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      font-family: Georgia, "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang TC", system-ui, serif;
+      font-family: Calibri, "Candara", "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     }
     canvas {
       display: block;
@@ -112,7 +112,7 @@
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h1 class="text-sm font-bold leading-tight truncate">豹紋守宮大越獄 · 莫內畫室</h1>
+          <h1 class="text-sm font-bold leading-tight truncate">Leopard gecko adventure</h1>
           <span id="stageBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">第 1 關 · 飼養缸</span>
         </div>
         <div class="text-xs text-[var(--muted-foreground)] leading-tight hidden sm:block">
@@ -224,7 +224,14 @@
     {
       id: 'normal',
       name: '原色經典',
-      tag: '黃底黑斑',
+      tag: '均衡偽裝',
+      trait: '速度 100% · 隱蔽 +15%',
+      statBadges: ['均衡型', '隱蔽 +15%'],
+      speedMult: 1.00,
+      jumpMult: 1.00,
+      climbMult: 1.00,
+      staminaMult: 1.05,
+      stealthMult: 1.15,
       bodyTop: '#e9c46a',
       bodyBot: '#f8eed2',
       head: '#ecc870',
@@ -240,7 +247,14 @@
     {
       id: 'tangerine',
       name: '橘化蘿蔔尾',
-      tag: '暮光暖橘',
+      tag: '疾速衝刺',
+      trait: '速度 +16% · 跳躍 +6%',
+      statBadges: ['速度 +16%', '跳躍 +6%'],
+      speedMult: 1.16,
+      jumpMult: 1.06,
+      climbMult: 1.05,
+      staminaMult: 1.00,
+      stealthMult: 0.92,
       bodyTop: '#e69052',
       bodyBot: '#fbe3c4',
       head: '#ea9b5c',
@@ -256,7 +270,14 @@
     {
       id: 'blizzard',
       name: '暴風雪白化',
-      tag: '睡蓮珍珠白',
+      tag: '高隱蔽潛行',
+      trait: '隱蔽 +42% · 速度 98%',
+      statBadges: ['隱蔽 +42%', '抗偵測'],
+      speedMult: 0.98,
+      jumpMult: 1.00,
+      climbMult: 1.00,
+      staminaMult: 1.05,
+      stealthMult: 1.42,
       bodyTop: '#e2e5ef',
       bodyBot: '#f7f8fc',
       head: '#e6e8f2',
@@ -272,7 +293,14 @@
     {
       id: 'macksnow',
       name: '麥克雪花',
-      tag: '霜白淡紫',
+      tag: '攀爬耐力',
+      trait: '攀爬 +28% · 體力 +45%',
+      statBadges: ['攀爬 +28%', '體力 +45%'],
+      speedMult: 1.02,
+      jumpMult: 1.00,
+      climbMult: 1.28,
+      staminaMult: 1.45,
+      stealthMult: 1.20,
       bodyTop: '#ece8dc',
       bodyBot: '#f8f6f0',
       head: '#eae4d8',
@@ -288,7 +316,14 @@
     {
       id: 'blacknight',
       name: '黑夜星辰',
-      tag: '暮夜靛炭',
+      tag: '暗影極限隱蔽',
+      trait: '隱蔽 +62% · 速度 +5%',
+      statBadges: ['隱蔽 +62%', '暗影大師'],
+      speedMult: 1.05,
+      jumpMult: 0.98,
+      climbMult: 1.08,
+      staminaMult: 1.10,
+      stealthMult: 1.62,
       bodyTop: '#4c4b5c',
       bodyBot: '#7c7685',
       head: '#555266',
@@ -304,7 +339,14 @@
     {
       id: 'radar',
       name: '紅眼日蝕',
-      tag: '玫瑰紅瞳',
+      tag: '輕盈躍動',
+      trait: '跳躍 +10% · 速度 +8%',
+      statBadges: ['跳躍 +10%', '速度 +8%'],
+      speedMult: 1.08,
+      jumpMult: 1.10,
+      climbMult: 1.12,
+      staminaMult: 1.15,
+      stealthMult: 1.10,
       bodyTop: '#f0b89c',
       bodyBot: '#fdf0e6',
       head: '#f2c1a8',
@@ -1474,7 +1516,10 @@
           <button type="button" data-morph="${i}" class="morph-card text-center ${i === selectedMorphIdx ? 'selected' : ''}">
             <canvas class="morph-preview mx-auto block" data-midx="${i}" width="110" height="52"></canvas>
             <div class="text-xs font-bold leading-tight mt-0.5">${m.name}</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] leading-tight">${m.tag}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-tight">${m.trait}</div>
+            <div class="flex flex-wrap items-center justify-center gap-1 mt-1">
+              ${m.statBadges.map(b => `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${b}</span>`).join('')}
+            </div>
           </button>
         `).join('')}
       </div>
@@ -1489,6 +1534,7 @@
       btn.onclick = () => {
         sfx.unlock();
         selectedMorphIdx = Number(btn.dataset.morph);
+        gecko.stamina = MAX_STAMINA * getMorph().staminaMult;
         overlayCard.querySelectorAll('[data-morph]').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         sfx.worm();
@@ -1502,20 +1548,20 @@
     showOverlay(`
       <div class="text-center space-y-1.5">
         <div class="text-xs font-semibold tracking-widest uppercase" style="color:#6d8f82;">Impressionist Escape</div>
-        <h2 class="text-xl font-extrabold tracking-tight">豹紋守宮大越獄 · 莫內畫室</h2>
+        <h2 class="text-2xl font-extrabold tracking-tight">Leopard gecko adventure</h2>
         <p class="text-xs text-[var(--muted-foreground)]">
-          選擇你的守宮夥伴，在睡蓮光影中越獄吧！<br/>
+          選擇不同屬性的守宮夥伴，在莫內光影中越獄吧！<br/>
           <span class="font-bold text-rose-500">落下 ≥ 30.0 cm 直接陣亡</span> ·
           <span class="font-bold text-amber-600">被人類發現會被強制送回原點</span>
         </p>
       </div>
       <div class="space-y-1.5">
-        <div class="text-xs font-bold text-[var(--muted-foreground)]">選擇豹紋守宮品系（尺寸 1.35× 放大）</div>
+        <div class="text-xs font-bold text-[var(--muted-foreground)]">選擇豹紋守宮品系與專屬屬性（尺寸 1.35× 放大）</div>
         ${renderMorphPickerHTML()}
       </div>
       <div class="flex gap-2 pt-1">
         <button id="ovStart" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm cursor-pointer transition hover:opacity-95"
-                style="background: linear-gradient(135deg, #d89b4e, #6d9586); color: #fffdf8;">開始越獄</button>
+                style="background: linear-gradient(135deg, #d89b4e, #6d9586); color: #fffdf8;">開始冒險</button>
         <button id="ovSelect" class="py-2.5 px-4 rounded-xl font-semibold text-sm bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">選擇關卡</button>
       </div>
     `);
@@ -1849,11 +1895,17 @@
     if (gecko.grounded && Math.random() < dt * 0.25) gecko.tongueTimer = 0.26;
     if (gecko.tongueTimer > 0) gecko.tongueTimer -= dt;
 
+    const morph = getMorph();
+    const curMoveSpeed = MOVE_SPEED * morph.speedMult;
+    const curJumpVel = JUMP_VEL * morph.jumpMult;
+    const curClimbSpeed = CLIMB_SPEED * morph.climbMult;
+    const curMaxStamina = MAX_STAMINA * morph.staminaMult;
+
     const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     if (moveDir !== 0) {
       gecko.facing = moveDir;
-      gecko.vx = moveDir * MOVE_SPEED;
-      if (gecko.grounded) gecko.walkPhase += dt * 13;
+      gecko.vx = moveDir * curMoveSpeed;
+      if (gecko.grounded) gecko.walkPhase += dt * (13 * morph.speedMult);
     } else {
       const fric = gecko.grounded ? 18 : 6;
       gecko.vx -= gecko.vx * Math.min(1, dt * fric);
@@ -1862,30 +1914,34 @@
 
     if (gecko.grounded) {
       gecko.coyoteTimer = COYOTE_TIME;
-      gecko.stamina = MAX_STAMINA;
+      gecko.stamina = curMaxStamina;
     } else if (gecko.coyoteTimer > 0) {
       gecko.coyoteTimer -= dt;
     }
 
     const clingingClimbable = gecko.onWall !== 0 && gecko.onWallMat !== 'glass' && gecko.stamina > 0;
     const clingingGlass = gecko.onWall !== 0 && gecko.onWallMat === 'glass';
+    gecko.isClimbing = false;
 
     if (clingingClimbable && (moveDir === gecko.onWall || keys.up)) {
+      gecko.isClimbing = true;
+      gecko.climbSide = gecko.onWall;
       gecko.stamina = Math.max(0, gecko.stamina - dt);
       gecko.falling = false;
       gecko.fallStartY = gecko.y;
       gecko.fallDistPx = 0;
       gecko.fallDistCm = 0;
       gecko.exceededLethalMidAir = false;
-      gecko.vy = -CLIMB_SPEED;
-      gecko.walkPhase += dt * 11;
+      gecko.vy = -curClimbSpeed;
+      gecko.walkPhase += dt * (11 * morph.climbMult);
       sfx.climbStep();
 
       if (jumpBufferTimer > 0 && moveDir !== gecko.onWall) {
-        gecko.vy = JUMP_VEL * 0.96;
-        gecko.vx = -gecko.onWall * (MOVE_SPEED * 1.15);
+        gecko.vy = curJumpVel * 0.96;
+        gecko.vx = -gecko.onWall * (curMoveSpeed * 1.15);
         gecko.facing = -gecko.onWall;
         gecko.onWall = 0;
+        gecko.isClimbing = false;
         jumpBufferTimer = 0;
         gecko.squashX = 0.85;
         gecko.squashY = 1.18;
@@ -1899,8 +1955,9 @@
     }
 
     if (jumpBufferTimer > 0 && gecko.coyoteTimer > 0) {
-      gecko.vy = JUMP_VEL;
+      gecko.vy = curJumpVel;
       gecko.grounded = false;
+      gecko.isClimbing = false;
       gecko.coyoteTimer = 0;
       jumpBufferTimer = 0;
       gecko.squashX = 0.82;
@@ -2077,7 +2134,7 @@
     }
 
     if (inHumanCone) {
-      detectProgress = Math.min(1, detectProgress + dt / DETECT_FILL_TIME);
+      detectProgress = Math.min(1, detectProgress + dt / (DETECT_FILL_TIME * morph.stealthMult));
       sfx.detectTick(detectProgress);
       if (detectProgress >= 1) {
         gecko.caughtAnim = true;
@@ -2126,22 +2183,36 @@
       showClearOverlay();
     }
 
-    // Tail Verlet follow (1.35x segment length!)
+    // Tail Verlet follow (hangs straight down along the wall when climbing vertically!)
     if (gecko.tailPts.length > 0) {
-      gecko.tailPts[0].x = gecko.x + (gecko.facing > 0 ? 5 : gecko.w - 5);
-      gecko.tailPts[0].y = gecko.y + gecko.h * 0.62;
       const segLen = 5.4 * GECKO_SCALE;
-      for (let i = 1; i < gecko.tailPts.length; i++) {
-        const prev = gecko.tailPts[i - 1];
-        const cur = gecko.tailPts[i];
-        const wag = gecko.grounded ? Math.sin(animTime * 4.5 + i * 0.7) * 0.65 : Math.sin(animTime * 18 + i) * 1.25;
-        cur.y += wag * 0.4;
-        const dx = cur.x - prev.x;
-        const dy = cur.y - prev.y;
-        const d = Math.hypot(dx, dy) || 0.001;
-        if (d > segLen) {
-          cur.x = prev.x + (dx / d) * segLen;
-          cur.y = prev.y + (dy / d) * segLen;
+      if (gecko.isClimbing) {
+        const side = gecko.climbSide || gecko.onWall || 1;
+        gecko.tailPts[0].x = gecko.x + gecko.w / 2 + side * (gecko.w * 0.14);
+        gecko.tailPts[0].y = gecko.y + gecko.h * 0.85;
+        for (let i = 1; i < gecko.tailPts.length; i++) {
+          const prev = gecko.tailPts[i - 1];
+          const cur = gecko.tailPts[i];
+          const targetX = prev.x + Math.sin(animTime * 9 + i * 0.7) * 1.4;
+          const targetY = prev.y + segLen;
+          cur.x += (targetX - cur.x) * Math.min(1, dt * 16);
+          cur.y += (targetY - cur.y) * Math.min(1, dt * 16);
+        }
+      } else {
+        gecko.tailPts[0].x = gecko.x + (gecko.facing > 0 ? 5 : gecko.w - 5);
+        gecko.tailPts[0].y = gecko.y + gecko.h * 0.62;
+        for (let i = 1; i < gecko.tailPts.length; i++) {
+          const prev = gecko.tailPts[i - 1];
+          const cur = gecko.tailPts[i];
+          const wag = gecko.grounded ? Math.sin(animTime * 4.5 + i * 0.7) * 0.65 : Math.sin(animTime * 18 + i) * 1.25;
+          cur.y += wag * 0.4;
+          const dx = cur.x - prev.x;
+          const dy = cur.y - prev.y;
+          const d = Math.hypot(dx, dy) || 0.001;
+          if (d > segLen) {
+            cur.x = prev.x + (dx / d) * segLen;
+            cur.y = prev.y + (dy / d) * segLen;
+          }
         }
       }
     }
@@ -2282,7 +2353,7 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.font = 'bold 11px Calibri, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#edf7eb';
       ctx.fillText('🙈 躲藏', hs.x + hs.w / 2, hs.y + hs.h - 8);
@@ -2342,7 +2413,7 @@
       ctx.fill();
 
       // Small label
-      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.font = 'bold 11px Calibri, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = alert ? '#fecdd3' : '#fef3c7';
       ctx.fillText(h.label, cone.topX, cone.topY - 32);
@@ -2484,10 +2555,10 @@
     ctx.stroke();
 
     ctx.fillStyle = '#fef3c7';
-    ctx.font = 'bold 13px Georgia, serif';
+    ctx.font = 'bold 13px Calibri, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('EXIT', ex.x + ex.w / 2, ex.y + ex.h / 2 - 2);
-    ctx.font = '11px system-ui, sans-serif';
+    ctx.font = '11px Calibri, sans-serif';
     ctx.fillText('自由！', ex.x + ex.w / 2, ex.y + ex.h / 2 + 15);
     ctx.restore();
   }
@@ -2512,7 +2583,7 @@
 
   function drawSigns() {
     ctx.save();
-    ctx.font = 'bold 12px system-ui, sans-serif';
+    ctx.font = 'bold 12px Calibri, sans-serif';
     ctx.textAlign = 'center';
     for (const s of (currentLevel.signs || [])) {
       const tw = ctx.measureText(s.text).width;
@@ -2556,11 +2627,29 @@
     // 2. Realistic body, articulated clawed limbs, wedge head, eyelids, slit pupil & ear pit
     ctx.save();
     if (isHidden) ctx.globalAlpha = 0.68;
-    ctx.translate(cx, cy + (gecko.dead ? 3 : 0));
-    if (gecko.dead) ctx.scale(1, -0.75);
-    ctx.scale(gecko.facing * gecko.squashX * s, gecko.squashY * s);
+    const climbing = gecko.isClimbing && !gecko.dead;
+    const wallSide = gecko.climbSide || gecko.onWall || 1;
+    if (climbing) {
+      // Shift slightly toward the wall so clawed toes grip the bark/towel surface
+      ctx.translate(cx + wallSide * 8, cy);
+      if (wallSide === 1) {
+        // Wall on right: head (+X) -> UP (-Y), feet (+Y) -> RIGHT (+X) against wall
+        ctx.rotate(-Math.PI / 2);
+        ctx.scale(gecko.squashX * s, gecko.squashY * s);
+      } else {
+        // Wall on left: mirror X first, then rotate +90° so head -> UP (-Y), feet -> LEFT (-X) against wall
+        ctx.rotate(Math.PI / 2);
+        ctx.scale(-gecko.squashX * s, gecko.squashY * s);
+      }
+    } else {
+      ctx.translate(cx, cy + (gecko.dead ? 3 : 0));
+      if (gecko.dead) ctx.scale(1, -0.75);
+      ctx.scale(gecko.facing * gecko.squashX * s, gecko.squashY * s);
+    }
 
-    const stride = gecko.grounded && Math.abs(gecko.vx) > 10 ? Math.sin(gecko.walkPhase) * 3.8 : 0;
+    const stride = (gecko.grounded && Math.abs(gecko.vx) > 10) || climbing
+      ? Math.sin(gecko.walkPhase) * 3.8
+      : 0;
     const panic = (gecko.falling && gecko.fallDistCm >= WARN_CM && !gecko.dead) || inHumanCone;
 
     drawRealisticGeckoBody(ctx, m, {
@@ -2584,13 +2673,13 @@
       ctx.arc(0, 0, 10.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * detectProgress);
       ctx.stroke();
       ctx.fillStyle = '#fffdf7';
-      ctx.font = 'bold 13px system-ui, sans-serif';
+      ctx.font = 'bold 13px Calibri, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('!', 0, 4.8);
       ctx.restore();
     } else if (isHidden && !gecko.dead) {
       ctx.save();
-      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.font = 'bold 11px Calibri, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ecfdf5';
       ctx.strokeStyle = 'rgba(45,70,62,0.8)';
@@ -2600,9 +2689,10 @@
       ctx.restore();
     }
 
-    // Climb stamina arc
-    if (!gecko.grounded && gecko.stamina < MAX_STAMINA - 0.05 && detectProgress <= 0.02) {
-      const pct = gecko.stamina / MAX_STAMINA;
+    // Climb stamina arc (reflects morph staminaMult!)
+    const maxStam = MAX_STAMINA * m.staminaMult;
+    if (!gecko.grounded && gecko.stamina < maxStam - 0.05 && detectProgress <= 0.02) {
+      const pct = Math.max(0, Math.min(1, gecko.stamina / maxStam));
       ctx.save();
       ctx.translate(cx, gecko.y - 14);
       ctx.strokeStyle = 'rgba(0,0,0,0.35)';
@@ -2742,7 +2832,7 @@
     ctx.textAlign = 'center';
     for (const ft of floatingTexts) {
       ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
-      ctx.font = `bold ${Math.round(13 * ft.scale)}px system-ui, sans-serif`;
+      ctx.font = `bold ${Math.round(13 * ft.scale)}px Calibri, sans-serif`;
       ctx.strokeStyle = 'rgba(255,250,240,0.85)';
       ctx.lineWidth = 3;
       ctx.strokeText(ft.text, ft.x, ft.y);
